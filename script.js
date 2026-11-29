@@ -63,11 +63,11 @@ const ITEMS = [
     badge: "RTS, GNSS & Carlson • Since 2020",
     title: "Surveying & Civil Engineering (Nepal & Canada)",
     meta: "Robotic Total Station, GPS GNSS & Carlson Survey",
-    coverImage: "assets/oakville-road-survey.png",
+    coverImage: "assets/oakville-road-survey.jpg",
     fitMode: "contain",
     images: [
       {
-        src: "assets/oakville-road-survey.png",
+        src: "assets/oakville-road-survey.jpg",
         alt: "Carlson Survey road survey drawing for a full-depth road maintenance project"
       },
       {
