@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahesh Shamal — Architectural Technology &amp; Civil Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">MS</span>
+        <span class="brand-name">Mahesh Shamal</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button id="themeToggle" class="mode-toggle" type="button" aria-label="Toggle color mode">
+        <span class="mode-dot" aria-hidden="true"></span>
+        <span id="themeLabel">Blueprint</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero / Intro -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="kicker">5th-Semester Architectural Technology Student • Mohawk College</p>
+        <h1>Mahesh Shamal</h1>
+        <p class="hero-statement">
+          I am a fifth-semester Architectural Technology student at Mohawk College with a Diploma in
+          Civil Engineering and several years of experience in construction and engineering-related work
+          in Nepal and Canada. My background includes architectural drafting, surveying, site work,
+          construction quality control, and project coordination. Through my studies and work experience,
+          I have developed a good understanding of both the technical and practical sides of construction,
+          from preparing drawings and collecting site data to coordinating inspections and managing
+          project documentation. I am continuing to develop my skills in architectural design,
+          construction management, and building technology while building on my previous industry
+          experience.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn-solid">View Selected Work</a>
+          <a href="#contact" class="btn-ghost">Get in Touch</a>
+        </div>
+
+        <dl class="hero-specs">
+          <div>
+            <dt>Program</dt>
+            <dd>Arch. Tech (Sem 5)</dd>
+          </div>
+          <div>
+            <dt>Foundation</dt>
+            <dd>Diploma in Civil Eng.</dd>
+          </div>
+          <div>
+            <dt>Experience</dt>
+            <dd>Nepal &amp; Canada</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="portrait-frame">
+        <div class="portrait-inner">
+          <img
+            src="assets/profile.png"
+            alt="Mahesh Shamal"
+          />
+        </div>
+        <figcaption>
+          <span>Mahesh Shamal</span>
+          <span class="mono">Hamilton, ON</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Portfolio & Research Grid -->
+  <section id="work" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="kicker">Portfolio &amp; Research</p>
+          <h2>Selected Drawings, Models &amp; Briefs</h2>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filter work">
+          <button class="filter-pill active" data-filter="all" type="button">All (8)</button>
+          <button class="filter-pill" data-filter="bim" type="button">BIM &amp; Architecture</button>
+          <button class="filter-pill" data-filter="mep-env" type="button">MEP &amp; Envelope</button>
+          <button class="filter-pill" data-filter="struct-therm" type="button">Structural &amp; Thermal</button>
+          <button class="filter-pill" data-filter="research" type="button">Research Briefs</button>
+        </div>
+      </div>
+
+      <div id="project-grid" class="portfolio-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Background & Focus -->
+  <section id="background" class="section section-muted">
+    <div class="container">
+      <p class="kicker">Practice &amp; Study</p>
+      <h2>How My Civil &amp; Field Background Informs My Work</h2>
+
+      <div class="pillars">
+        <article class="pillar">
+          <span class="mono pillar-num">01</span>
+          <h3>Drafting, BIM &amp; Detailing</h3>
+          <p>
+            Building Revit models, architectural elevations, floor framing layouts, and 1:10 envelope
+            details with attention to constructability, code alignment, and clear sheet communication.
+          </p>
+        </article>
+
+        <article class="pillar">
+          <span class="mono pillar-num">02</span>
+          <h3>Surveying, Site Work &amp; QC</h3>
+          <p>
+            Practical experience connecting field data, site inspections, quality control, and project
+            documentation with what gets drawn and built on site.
+          </p>
+        </article>
+
+        <article class="pillar">
+          <span class="mono pillar-num">03</span>
+          <h3>Building Science &amp; Sustainability</h3>
+          <p>
+            Exploring thermal wall assemblies alongside applied research on low-carbon biochar cement
+            additives and EU CBAM trade policy impacts.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="kicker">Contact</p>
+        <h2>Open to Co-op, Drafting &amp; Engineering Roles</h2>
+        <p class="footer-copy">
+          Based in Hamilton, Ontario — available for conversations around architectural technology,
+          BIM/CAD drafting, site coordination, and building science.
+        </p>
+      </div>
+
+      <div class="footer-cta">
+        <a href="mailto:mahesh.shamal@example.com" class="btn-solid">Email Mahesh</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom mono">
+      <span>&copy; <span id="year">2026</span> Mahesh Shamal</span>
+      <span>Architectural Technology • Civil Engineering</span>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-panel">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+
+      <div class="modal-stage">
+        <img id="modal-main-image" src="" alt="" />
+      </div>
+      <div id="modal-thumbnails" class="modal-thumbs"></div>
+
+      <div class="modal-details">
+        <p id="modal-tag" class="kicker"></p>
+        <h3 id="modal-title"></h3>
+        <p id="modal-meta" class="mono modal-meta"></p>
+        <p id="modal-description" class="modal-desc"></p>
+        <h4>Highlights</h4>
+        <ul id="modal-points" class="modal-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
