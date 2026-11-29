@@ -57,25 +57,29 @@ const ITEMS = [
     ]
   },
   {
-    id: "oakville-road-survey",
-    category: "struct-therm",
-    categoryLabel: "Structural, Survey & Thermal",
-    badge: "RTS & GNSS • Carlson Survey",
-    title: "Town of Oakville — Full-Depth Road Maintenance Survey",
-    meta: "Robotic Total Station & GPS GNSS • Carlson Survey",
+    id: "surveying-civil",
+    category: "survey",
+    categoryLabel: "Surveying & Civil",
+    badge: "RTS, GNSS & Carlson • Since 2020",
+    title: "Surveying & Civil Engineering (Nepal & Canada)",
+    meta: "Robotic Total Station, GPS GNSS & Carlson Survey",
     coverImage: "assets/oakville-road-survey.png",
     fitMode: "contain",
     images: [
       {
         src: "assets/oakville-road-survey.png",
         alt: "Carlson Survey road survey drawing for a full-depth road maintenance project"
+      },
+      {
+        src: "assets/survey-site.png",
+        alt: "Mahesh Shamal working on site with surveying equipment"
       }
     ],
     summary:
-      "Survey work for a full-depth road maintenance project with the Town of Oakville, covering field data collection with a Robotic Total Station and GPS GNSS and survey drafting in Carlson Survey.",
+      "Experienced in surveying and civil engineering work since 2020 across Nepal and Canada. In Nepal, worked on numerous trail bridge projects and road surveys—including road alignment surveys, cross-section and longitudinal profile surveys, fly levelling, differential levelling, contouring, and horizontal and vertical curve design surveys—alongside field survey data collection and Carlson Survey drafting for full-depth road maintenance in Oakville.",
     points: [
-      "Collected field survey data using a Robotic Total Station and GPS GNSS.",
-      "Processed and drafted survey features and linework in Carlson Survey for a full-depth road maintenance project."
+      "Collected field survey data using a Robotic Total Station and GPS GNSS and drafted survey plans in Carlson Survey for a full-depth road maintenance project in Oakville.",
+      "Worked on numerous trail bridge projects and road surveys in Nepal since 2020, covering alignment surveys, cross-sections, longitudinal profiles, fly levelling, differential levelling, contouring, and horizontal and vertical curve design surveys."
     ]
   },
   {
@@ -125,7 +129,7 @@ const ITEMS = [
   {
     id: "structural-framing",
     category: "struct-therm",
-    categoryLabel: "Structural, Survey & Thermal",
+    categoryLabel: "Structural & Thermal",
     badge: "OBC Framing • Beams & Columns",
     title: "Floor Framing Layout & OBC Notes",
     meta: "Structural Drafting • Wood & Steel Framing",
@@ -145,7 +149,7 @@ const ITEMS = [
   {
     id: "thermal-building-science",
     category: "struct-therm",
-    categoryLabel: "Structural, Survey & Thermal",
+    categoryLabel: "Structural & Thermal",
     badge: "RSI 3.62 / R 20.56 • Thermal Map",
     title: "Wall Assembly R-Value & Thermal Map",
     meta: "Building Science • Component Breakdown & Heat Gradient",
