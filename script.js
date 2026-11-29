@@ -11,27 +11,28 @@ if (themeToggle && themeLabel) {
   });
 }
 
-// 8 Portfolio & Research Items (17 project/research images + profile.png in hero = 18 total assets)
+// 9 Portfolio & Research Items
 const ITEMS = [
   {
     id: "warming-pavilion",
     category: "bim",
     categoryLabel: "BIM & Architecture",
-    badge: "Revit • Alpine Pavilion",
-    title: "Ski Resort Warming Pavilion",
-    meta: "Autodesk Revit • Metric Architectural Model",
+    badge: "Revit • Site Plan & 3D",
+    title: "Ski Resort Warming Pavilion & Site Plan",
+    meta: "Autodesk Revit • Metric Architectural & Site Model",
     coverImage: "assets/warming-3d.png",
     fitMode: "cover",
     images: [
       { src: "assets/warming-3d.png", alt: "Exterior 3D view of the ski resort warming pavilion in winter snow" },
-      { src: "assets/warming-interior.png", alt: "Timber-lined interior lounge and glazing overlooking mountain slopes" }
+      { src: "assets/warming-interior.png", alt: "Timber-lined interior lounge and glazing overlooking mountain slopes" },
+      { src: "assets/warming-site-plan.png", alt: "Site plan for the warming hut showing building footprint and layout" }
     ],
     summary:
-      "Metric Revit architectural model and interior view for a cold-climate warming pavilion pairing timber structure, mountain glazing, and winter circulation.",
+      "Metric Revit architectural model, interior view, and site plan for a cold-climate warming pavilion pairing timber structure, mountain glazing, and winter circulation.",
     points: [
+      "Prepared the site plan layout for the warming hut showing building placement and site context.",
       "Balanced large glazed openings and timber framing for daylighting and cold-weather comfort.",
-      "Organized circulation, seating, and slope views for seasonal visitor flow.",
-      "Paired exterior snow-season context with an interior timber material view."
+      "Organized circulation, seating, and views across exterior, interior, and site plan views."
     ]
   },
   {
@@ -53,6 +54,28 @@ const ITEMS = [
       "Integrated a green roof and solar array to support sustainability and roof performance.",
       "Laid out outdoor play space, fencing, and site drop-off with clear circulation.",
       "Presented orthographic elevation views with gridlines, levels, and cladding callouts."
+    ]
+  },
+  {
+    id: "oakville-road-survey",
+    category: "struct-therm",
+    categoryLabel: "Structural, Survey & Thermal",
+    badge: "RTS & GNSS • Carlson Survey",
+    title: "Town of Oakville — Full-Depth Road Maintenance Survey",
+    meta: "Robotic Total Station & GPS GNSS • Carlson Survey",
+    coverImage: "assets/oakville-road-survey.png",
+    fitMode: "contain",
+    images: [
+      {
+        src: "assets/oakville-road-survey.png",
+        alt: "Carlson Survey road survey drawing for a full-depth road maintenance project"
+      }
+    ],
+    summary:
+      "Survey work for a full-depth road maintenance project with the Town of Oakville, covering field data collection with a Robotic Total Station and GPS GNSS and survey drafting in Carlson Survey.",
+    points: [
+      "Collected field survey data using a Robotic Total Station and GPS GNSS.",
+      "Processed and drafted survey features and linework in Carlson Survey for a full-depth road maintenance project."
     ]
   },
   {
@@ -102,7 +125,7 @@ const ITEMS = [
   {
     id: "structural-framing",
     category: "struct-therm",
-    categoryLabel: "Structural & Thermal",
+    categoryLabel: "Structural, Survey & Thermal",
     badge: "OBC Framing • Beams & Columns",
     title: "Floor Framing Layout & OBC Notes",
     meta: "Structural Drafting • Wood & Steel Framing",
@@ -122,7 +145,7 @@ const ITEMS = [
   {
     id: "thermal-building-science",
     category: "struct-therm",
-    categoryLabel: "Structural & Thermal",
+    categoryLabel: "Structural, Survey & Thermal",
     badge: "RSI 3.62 / R 20.56 • Thermal Map",
     title: "Wall Assembly R-Value & Thermal Map",
     meta: "Building Science • Component Breakdown & Heat Gradient",
