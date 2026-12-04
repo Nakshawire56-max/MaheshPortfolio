@@ -17,9 +17,12 @@
   <!-- Navigation -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand">
+      <a href="#top" class="brand" aria-label="Mahesh Shamal home">
         <span class="brand-mark">MS</span>
-        <span class="brand-name">Mahesh Shamal</span>
+        <span class="brand-text">
+          <span class="brand-name">Mahesh Shamal</span>
+          <span class="brand-sub">Architectural Technology · Civil Engineering</span>
+        </span>
       </a>
 
       <nav class="nav" id="primaryNav" aria-label="Primary navigation">
@@ -30,14 +33,17 @@
         <a href="#contact">Contact</a>
       </nav>
 
-      <button id="themeToggle" class="mode-toggle" type="button" aria-label="Toggle color mode">
+      <div class="topbar-actions">
+        <a class="btn-solid header-cta" href="#contact">Discuss a Project &rarr;</a>
+        <button id="themeToggle" class="mode-toggle" type="button" aria-label="Toggle color mode">
         <span class="mode-dot" aria-hidden="true"></span>
         <span id="themeLabel">Blueprint</span>
       </button>
 
-      <button id="navToggle" class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
         <span class="bars" aria-hidden="true"></span>
       </button>
+      </div>
     </div>
   </header>
 
@@ -63,6 +69,13 @@
           <a href="#work" class="btn-solid">View Selected Work</a>
           <a href="#contact" class="btn-ghost">Get in Touch</a>
         </div>
+
+        <ul class="hero-chips" aria-label="Core capabilities">
+          <li>Revit &amp; BIM</li>
+          <li>Surveying</li>
+          <li>Site QC</li>
+          <li>Building Science</li>
+        </ul>
 
         <dl class="hero-specs">
           <div>
@@ -91,6 +104,10 @@
           <span>Mahesh Shamal</span>
           <span class="mono">Hamilton, ON</span>
         </figcaption>
+        <div class="portrait-badge">
+          <strong>Civil background, architectural training</strong>
+          <span>Drafting, surveying, site work and building science</span>
+        </div>
       </figure>
     </div>
   </section>
@@ -133,6 +150,7 @@
             envelope details with attention to constructability, code alignment, and clear sheet
             communication.
           </p>
+          <a class="pillar-link" href="#work" data-filter-link="bim">See related projects &rarr;</a>
         </article>
 
         <article class="pillar">
@@ -142,6 +160,7 @@
             Practical experience connecting field survey data, site inspections, quality control, and
             project documentation with what gets drawn and built on site.
           </p>
+          <a class="pillar-link" href="#work" data-filter-link="survey">See related projects &rarr;</a>
         </article>
 
         <article class="pillar">
@@ -151,6 +170,7 @@
             Exploring thermal wall assemblies alongside applied research on low-carbon biochar cement
             additives and EU CBAM trade policy impacts.
           </p>
+          <a class="pillar-link" href="#work" data-filter-link="struct-therm">See related projects &rarr;</a>
         </article>
       </div>
     </div>

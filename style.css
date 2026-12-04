@@ -847,7 +847,7 @@ section[id] { scroll-margin-top: 76px; }
 
 @media (max-width: 860px) {
   .nav-toggle { display: inline-flex; }
-  .mode-toggle { margin-left: auto; }
+  .topbar-actions { margin-left: auto; }
   .nav {
     display: none;
     position: absolute;
@@ -878,4 +878,69 @@ section[id] { scroll-margin-top: 76px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+
+/* ============ NEW: professional header, hero chips, badge, service-style pillars ============ */
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.header-cta { padding: 8px 16px; font-size: 0.84rem; white-space: nowrap; }
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-sub {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+.hero-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -8px 0 28px;
+}
+.hero-chips li {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--accent-tint);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
+}
+
+.portrait-badge {
+  margin: 12px 0 2px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.portrait-badge strong { font-size: 0.86rem; color: var(--ink); }
+.portrait-badge span { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.45; }
+
+.pillar { display: flex; flex-direction: column; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.pillar:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow); }
+.pillar p { flex: 1; }
+.pillar-link {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.pillar-link:hover { text-decoration: underline; }
+
+@media (max-width: 1040px) {
+  .header-cta { display: none; }
+}
+@media (max-width: 420px) {
+  .brand-sub { display: none; }
 }

@@ -558,3 +558,14 @@ if (contactForm) {
     formStatus.textContent = "Your email app should open with the message ready to send.";
   });
 }
+
+
+// ============================================================
+// NEW: "See related projects" links filter the Work section
+// ============================================================
+document.querySelectorAll("[data-filter-link]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const pill = document.querySelector('.filter-pill[data-filter="' + link.dataset.filterLink + '"]');
+    if (pill) pill.click();
+  });
+});
