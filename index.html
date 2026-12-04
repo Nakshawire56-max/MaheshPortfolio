@@ -22,15 +22,21 @@
         <span class="brand-name">Mahesh Shamal</span>
       </a>
 
-      <nav class="nav" aria-label="Primary navigation">
+      <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+        <a href="#top">Home</a>
         <a href="#work">Work</a>
-        <a href="#background">Background</a>
+        <a href="#background">About</a>
+        <a href="#videos">Videos</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <button id="themeToggle" class="mode-toggle" type="button" aria-label="Toggle color mode">
         <span class="mode-dot" aria-hidden="true"></span>
         <span id="themeLabel">Blueprint</span>
+      </button>
+
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <span class="bars" aria-hidden="true"></span>
       </button>
     </div>
   </header>
@@ -150,24 +156,77 @@
     </div>
   </section>
 
+    <!-- YouTube -->
+  <section id="videos" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="kicker">YouTube • Teaching</p>
+          <h2>Lok Sewa Civil Engineering Exam Preparation</h2>
+        </div>
+        <div class="yt-actions">
+          <a id="ytVisit" class="btn-ghost" href="https://youtube.com/@maheshsamal1913" target="_blank" rel="noopener noreferrer">Visit channel</a>
+          <a id="ytSubscribe" class="btn-solid" href="https://youtube.com/@maheshsamal1913?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        </div>
+      </div>
+      <p id="ytIntro" class="yt-intro"></p>
+      <div id="video-grid" class="video-grid"></div>
+    </div>
+  </section>
+
   <!-- Footer / Contact -->
   <footer id="contact" class="footer">
     <div class="container footer-inner">
-      <div>
+      <div class="contact-info">
         <p class="kicker">Contact</p>
         <h2>Open to Co-op, Drafting &amp; Engineering Roles</h2>
         <p class="footer-copy">
           Based in Hamilton, Ontario — available for conversations around architectural technology,
           BIM/CAD/survey drafting, site coordination, and building science.
         </p>
+
+        <div class="footer-cta">
+          <a id="emailLink" href="mailto:mahesh.shamal56@gmail.com" class="btn-solid">Email Mahesh</a>
+          <button id="copyEmail" class="btn-ghost" type="button">Copy email</button>
+        </div>
+        <p id="copyStatus" class="form-status" role="status" aria-live="polite"></p>
+
+        <ul class="social-list">
+          <li><a id="linkedinLink" href="https://www.linkedin.com/in/mahesh-shamal/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a id="youtubeLink" href="https://youtube.com/@maheshsamal1913" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
       </div>
 
-      <div class="footer-cta">
-        <a href="mailto:mahesh.shamal@example.com" class="btn-solid">Email Mahesh</a>
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-          LinkedIn
-        </a>
-      </div>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="field">
+          <label for="cfName">Your name</label>
+          <input id="cfName" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="cfEmail">Your email</label>
+          <input id="cfEmail" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="cfTopic">Topic</label>
+          <select id="cfTopic" name="topic">
+            <option>Job or co-op opportunity</option>
+            <option>Project collaboration</option>
+            <option>Drafting or survey work</option>
+            <option>Question about my work</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfMessage">Message</label>
+          <textarea id="cfMessage" name="message" rows="5" required></textarea>
+        </div>
+        <!-- Spam trap: real visitors never see or fill this -->
+        <div class="hp" aria-hidden="true">
+          <label>Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <button class="btn-solid" type="submit">Send message</button>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
 
     <div class="container footer-bottom mono">

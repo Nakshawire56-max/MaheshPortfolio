@@ -1,13 +1,45 @@
-// Blueprint / Light Mode Toggle
+// ============================================================
+// SITE SETTINGS: edit these values
+// ============================================================
+const CONFIG = {
+  EMAIL: "mahesh.shamal56@gmail.com",
+  LINKEDIN_URL: "https://www.linkedin.com/in/mahesh-shamal/",
+  YOUTUBE_CHANNEL_URL: "https://youtube.com/@maheshsamal1913",
+
+  // Optional: paste a Formspree form URL (https://formspree.io) so messages arrive
+  // in your inbox without opening the visitor's email app. Leave "" to use mailto.
+  FORM_ENDPOINT: "",
+
+    YOUTUBE_INTRO: "Video lessons for students preparing for the Lok Sewa civil engineering exam in Nepal.",
+
+  // Add each lesson: paste the ID from the video link (youtube.com/watch?v=THIS_PART)
+  VIDEOS: [
+    // { id: "VIDEO_ID_1", title: "Lok Sewa Civil: Surveying Practice Questions" },
+    // { id: "VIDEO_ID_2", title: "Lok Sewa Civil: Structural Analysis Lesson" },
+    // { id: "VIDEO_ID_3", title: "Lok Sewa Civil: Past Paper Discussion" },
+  ]
+};
+
+// Blueprint / Light Mode Toggle (remembers the visitor's choice)
 const themeToggle = document.getElementById("themeToggle");
 const themeLabel = document.getElementById("themeLabel");
 const htmlEl = document.documentElement;
 
+function applyTheme(mode) {
+  htmlEl.setAttribute("data-theme", mode);
+  if (themeLabel) themeLabel.textContent = mode === "dark" ? "Light" : "Blueprint";
+}
+
+try {
+  const saved = localStorage.getItem("theme");
+  if (saved === "dark" || saved === "light") applyTheme(saved);
+} catch (e) {}
+
 if (themeToggle && themeLabel) {
   themeToggle.addEventListener("click", () => {
     const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    htmlEl.setAttribute("data-theme", next);
-    themeLabel.textContent = next === "dark" ? "Light" : "Blueprint";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
   });
 }
 
@@ -364,3 +396,166 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderCards("all");
+
+
+// ============================================================
+// NEW: Mobile menu + active link highlight
+// ============================================================
+const navToggle = document.getElementById("navToggle");
+const primaryNav = document.getElementById("primaryNav");
+
+function setMenu(open) {
+  primaryNav.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+if (navToggle && primaryNav) {
+  navToggle.addEventListener("click", () => setMenu(!primaryNav.classList.contains("open")));
+  primaryNav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenu(false);
+  });
+}
+
+const navLinks = [...document.querySelectorAll(".nav a")];
+const spySections = navLinks
+  .map((a) => document.querySelector(a.getAttribute("href")))
+  .filter(Boolean);
+
+if ("IntersectionObserver" in window) {
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((a) =>
+            a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id)
+          );
+        }
+      });
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+  spySections.forEach((s) => spy.observe(s));
+}
+
+// ============================================================
+// NEW: Links from settings
+// ============================================================
+const emailLink = document.getElementById("emailLink");
+if (emailLink) emailLink.href = "mailto:" + CONFIG.EMAIL + "?subject=" + encodeURIComponent("Hello Mahesh");
+
+const setHref = (id, url) => {
+  const el = document.getElementById(id);
+  if (el) el.href = url;
+};
+setHref("linkedinLink", CONFIG.LINKEDIN_URL);
+setHref("youtubeLink", CONFIG.YOUTUBE_CHANNEL_URL);
+setHref("ytVisit", CONFIG.YOUTUBE_CHANNEL_URL);
+setHref("ytSubscribe", CONFIG.YOUTUBE_CHANNEL_URL + (CONFIG.YOUTUBE_CHANNEL_URL.includes("?") ? "&" : "?") + "sub_confirmation=1");
+
+const copyBtn = document.getElementById("copyEmail");
+const copyStatus = document.getElementById("copyStatus");
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(CONFIG.EMAIL);
+      copyStatus.textContent = "Copied " + CONFIG.EMAIL;
+    } catch (e) {
+      copyStatus.textContent = "Copy failed. My email is " + CONFIG.EMAIL;
+    }
+  });
+}
+
+// ============================================================
+// NEW: YouTube videos (thumbnail first, player loads on click)
+// ============================================================
+const videoGrid = document.getElementById("video-grid");
+const ytIntro = document.getElementById("ytIntro");
+if (ytIntro) ytIntro.textContent = CONFIG.YOUTUBE_INTRO;
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+if (videoGrid) {
+  if (CONFIG.VIDEOS.length === 0) {
+    videoGrid.innerHTML =
+      '<p class="yt-empty">Watch all lessons on my YouTube channel: <a href="' +      escapeHtml(CONFIG.YOUTUBE_CHANNEL_URL) +
+      '" target="_blank" rel="noopener noreferrer">visit the channel on YouTube</a>.</p>';
+  } else {
+    videoGrid.innerHTML = CONFIG.VIDEOS.map(
+      (v) => `
+        <figure class="video-card">
+          <button class="video-thumb" type="button" data-video-id="${escapeHtml(v.id)}" aria-label="Play video: ${escapeHtml(v.title)}">
+            <img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy" />
+            <span class="play-icon" aria-hidden="true"></span>
+          </button>
+          <figcaption>${escapeHtml(v.title)}</figcaption>
+        </figure>`
+    ).join("");
+
+    videoGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".video-thumb");
+      if (!btn) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(btn.dataset.videoId) + "?autoplay=1&rel=0";
+      iframe.title = btn.getAttribute("aria-label").replace("Play video: ", "");
+      iframe.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      btn.replaceWith(iframe);
+    });
+  }
+}
+
+// ============================================================
+// NEW: Contact form
+// ============================================================
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(contactForm));
+    formStatus.className = "form-status";
+
+    if (data.company) return; // spam trap filled
+
+    if (!data.name.trim() || !data.message.trim() || !/^\S+@\S+\.\S+$/.test(data.email.trim())) {
+      formStatus.classList.add("error");
+      formStatus.textContent = "Please enter your name, a valid email and a message.";
+      return;
+    }
+
+    if (CONFIG.FORM_ENDPOINT) {
+      formStatus.textContent = "Sending...";
+      try {
+        const res = await fetch(CONFIG.FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name: data.name, email: data.email, topic: data.topic, message: data.message })
+        });
+        if (!res.ok) throw new Error("bad response");
+        contactForm.reset();
+        formStatus.classList.add("success");
+        formStatus.textContent = "Message sent. I will reply to " + data.email + " soon.";
+      } catch (err) {
+        formStatus.classList.add("error");
+        formStatus.textContent = "Message not sent. Please email " + CONFIG.EMAIL + " directly.";
+      }
+      return;
+    }
+
+    // No form service set up: open the visitor's email app with the message filled in
+    const body = data.message + "\n\n" + data.name + "\n" + data.email;
+    window.location.href =
+      "mailto:" + CONFIG.EMAIL +
+      "?subject=" + encodeURIComponent("[Portfolio] " + data.topic) +
+      "&body=" + encodeURIComponent(body);
+    formStatus.classList.add("success");
+    formStatus.textContent = "Your email app should open with the message ready to send.";
+  });
+}
