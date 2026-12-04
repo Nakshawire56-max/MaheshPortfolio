@@ -30,6 +30,7 @@
         <a href="#work">Work</a>
         <a href="#background">About</a>
         <a href="#videos">Videos</a>
+        <a href="#blog">Blog</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -194,6 +195,20 @@
     </div>
   </section>
 
+  <!-- Blog -->
+  <section id="blog" class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="kicker">Blog</p>
+          <h2>Construction Notes &amp; Insights</h2>
+        </div>
+        <p class="blog-intro">One new article every month on construction, engineering and building technology.</p>
+      </div>
+      <div id="blog-list" class="blog-list"></div>
+    </div>
+  </section>
+
   <!-- Footer / Contact -->
   <footer id="contact" class="footer">
     <div class="container footer-inner">
@@ -275,6 +290,25 @@
         <h4>Highlights</h4>
         <ul id="modal-points" class="modal-list"></ul>
       </div>
+    </div>
+  </div>
+
+  <!-- Blog Article Modal -->
+  <div id="blog-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title" hidden>
+    <div class="modal-backdrop" data-close-blog="true"></div>
+    <div class="modal-panel article-panel">
+      <button id="blog-close" class="modal-close" type="button" aria-label="Close article">&times;</button>
+      <article class="article">
+        <img id="blog-modal-banner" class="article-banner" src="" alt="" hidden />
+        <p id="blog-modal-cat" class="kicker"></p>
+        <h3 id="blog-modal-title" class="article-title"></h3>
+        <p id="blog-modal-meta" class="mono article-meta"></p>
+        <div id="blog-modal-body" class="article-body"></div>
+        <div class="article-footer">
+          <p>Questions or ideas for a future article?</p>
+          <a class="btn-solid" href="#contact" data-close-blog="true">Get in touch</a>
+        </div>
+      </article>
     </div>
   </div>
 

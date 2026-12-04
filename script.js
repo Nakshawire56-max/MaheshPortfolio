@@ -569,3 +569,236 @@ document.querySelectorAll("[data-filter-link]").forEach((link) => {
     if (pill) pill.click();
   });
 });
+
+
+// ============================================================
+// NEW: BLOG
+// To publish a new article each month, copy one block inside BLOG_POSTS,
+// paste it at the TOP of the list, and change id, date, title, etc.
+//   id       : short unique name, no spaces
+//   date     : "YYYY-MM-DD"
+//   banner   : the banner image path, e.g. "assets/blog-your-title.jpg"
+//              (put the image in the assets folder; leave "" for no banner)
+//   bannerAlt: one sentence describing the picture
+//   content  : the article as HTML. Use <h4> for headings, <h5> for
+//              sub-headings, <p> for paragraphs, <ul><li> for lists.
+// ============================================================
+const BLOG_POSTS = [
+  {
+    id: "ai-powered-engineering",
+    date: "2026-12-03",
+    banner: "assets/blog-ai-powered-engineering.jpg",
+    bannerAlt: "Engineer holding a tablet showing a holographic building model on a construction site at sunset, with AI chip graphic",
+    category: "Civil Engineering • Construction Technology • Artificial Intelligence",
+    title: "From Traditional Construction to AI-Powered Engineering: Are We Entering a New Era?",
+    excerpt:
+      "Discover how artificial intelligence is transforming the construction industry through smarter project management, automated quality inspections, predictive maintenance and improved construction safety.",
+    tags: ["AI in Construction", "QA/QC", "Digital Twins", "Safety"],
+    content: `
+      <h4>1. Introduction</h4>
+      <p>The construction industry has always been essential to economic development, shaping the cities, roads, bridges and infrastructure that support modern society. However, despite significant technological advancements in other industries, construction has traditionally relied on conventional methods, manual inspections and experience-based decision-making.</p>
+      <p>Today, that is beginning to change.</p>
+      <p>Artificial Intelligence (AI) is emerging as one of the most influential technologies in modern engineering. From identifying construction defects to predicting project delays, AI is introducing new ways to improve efficiency, accuracy and decision-making across construction projects.</p>
+      <p>But an important question remains: <strong>Are we moving towards a future where artificial intelligence becomes an essential part of everyday engineering?</strong></p>
+      <p>The answer may be closer than we think.</p>
+
+      <h4>2. Why Does the Construction Industry Need AI?</h4>
+      <p>Construction projects are becoming increasingly complex. Engineers and project managers must coordinate multiple subcontractors, manage tight schedules, control budgets and maintain strict quality and safety standards.</p>
+      <p>Traditional construction management often faces several challenges:</p>
+      <ul>
+        <li><strong>Project delays:</strong> Poor coordination, unexpected site conditions and scheduling conflicts can affect project timelines.</li>
+        <li><strong>Cost overruns:</strong> Inaccurate estimates, material wastage and unexpected expenses can increase project costs.</li>
+        <li><strong>Quality control issues:</strong> Manual inspections can be time-consuming, and defects may go unnoticed.</li>
+        <li><strong>Labour shortages:</strong> A shortage of skilled workers puts additional pressure on construction companies.</li>
+        <li><strong>Safety concerns:</strong> Identifying hazards and preventing workplace incidents remain major priorities.</li>
+      </ul>
+      <p>Artificial intelligence offers an opportunity to address these challenges by analyzing information, recognizing patterns and supporting faster, more informed decisions.</p>
+
+      <h4>3. How Is AI Transforming Construction Engineering?</h4>
+
+      <h5>3.1 AI in Construction Project Management</h5>
+      <p>One of the most promising applications of AI is construction project management.</p>
+      <p>Project managers regularly deal with schedules, budgets, material procurement and workforce coordination. AI-powered systems can analyze project information to identify potential scheduling conflicts, forecast delays and highlight areas that require attention.</p>
+      <p>For example, imagine a construction project where several subcontractors are scheduled to work in the same area. An AI-assisted scheduling system could analyze dependencies and identify potential coordination conflicts before they affect the construction schedule.</p>
+      <p>This allows project teams to take preventive action rather than constantly reacting to problems.</p>
+
+      <h5>3.2 AI in Quality Assurance and Quality Control (QA/QC)</h5>
+      <p>Quality assurance and quality control are critical components of every construction project.</p>
+      <p>Traditional inspection processes often involve engineers manually reviewing drawings, inspecting completed work, recording deficiencies and following up on corrective actions.</p>
+      <p>AI can support these processes in several ways.</p>
+      <p>Computer vision technology can analyze construction site photographs and identify visible issues, such as:</p>
+      <ul>
+        <li>Concrete surface cracks.</li>
+        <li>Incomplete installations.</li>
+        <li>Visible finishing defects.</li>
+        <li>Missing construction components.</li>
+        <li>Potential deviations from expected site conditions.</li>
+      </ul>
+      <p>For example, an engineer could capture photographs of a completed installation and use an AI-assisted inspection system to flag areas that may require further examination.</p>
+      <p>However, AI-generated findings should not automatically be considered confirmed deficiencies. Qualified engineers and inspectors must verify the results against project drawings, specifications, applicable codes and contractual requirements.</p>
+      <p class="pullquote">AI should support professional judgment, not replace it.</p>
+
+      <h5>3.3 AI in Construction Safety</h5>
+      <p>Construction sites involve numerous hazards, including working at heights, moving equipment, electrical risks and hazardous working environments.</p>
+      <p>AI-powered computer vision systems can analyze camera footage to identify potential safety concerns.</p>
+      <p>Depending on the system and its configuration, these technologies can help detect:</p>
+      <ul>
+        <li>Missing personal protective equipment (PPE).</li>
+        <li>Unauthorized access to restricted areas.</li>
+        <li>Unsafe proximity to moving equipment.</li>
+        <li>Potentially hazardous site activities.</li>
+      </ul>
+      <p>This creates opportunities for earlier hazard identification and more proactive safety management.</p>
+      <p>Nevertheless, technology alone cannot guarantee workplace safety. Proper training, supervision and established safety procedures remain essential.</p>
+
+      <h5>3.4 AI in Cost Estimation and Material Management</h5>
+      <p>Accurate cost estimation is fundamental to successful construction projects.</p>
+      <p>AI can analyze historical project information, material prices, quantities and productivity data to support more informed cost estimates.</p>
+      <p>It can also help project teams forecast material requirements and identify potential procurement issues.</p>
+      <p>For instance, an AI-assisted system could analyze previous concrete consumption, project quantities and construction progress to estimate future material requirements.</p>
+      <p>This may help reduce unnecessary purchasing, material wastage and avoidable project expenses.</p>
+
+      <h4>4. Digital Twins and the Future of Smart Construction</h4>
+      <p>Another important development connected to AI is Digital Twin technology.</p>
+      <p>A digital twin is a virtual representation of a physical asset, such as a building, bridge or infrastructure system.</p>
+      <p>When connected to real-time information from sensors and other data sources, a digital twin can help engineers monitor the condition and performance of physical infrastructure.</p>
+      <p>For example, sensors installed in a bridge may collect information about vibration, temperature and structural movement. Engineers can use this information to understand changes in structural behaviour and identify conditions that require investigation.</p>
+      <p>When combined with AI, digital twins can also support predictive maintenance and infrastructure management.</p>
+      <p>This represents a significant shift from simply maintaining infrastructure after problems occur to identifying potential issues earlier.</p>
+
+      <h4>5. Will AI Replace Construction Engineers?</h4>
+      <p>One of the biggest concerns surrounding artificial intelligence is whether it will eventually replace engineering professionals.</p>
+      <p>Although AI can automate certain repetitive tasks and assist with technical analysis, construction engineering requires much more than processing information.</p>
+      <p>Engineers must understand site conditions, interpret technical requirements, evaluate risks, communicate with stakeholders and make decisions that carry professional and contractual responsibilities.</p>
+      <p>AI may help engineers work more efficiently, but it cannot independently assume all these responsibilities.</p>
+      <p>The future is more likely to involve collaboration between engineering professionals and intelligent technologies.</p>
+      <p>Engineers who understand how to use AI effectively may gain an advantage over those who rely exclusively on traditional working methods.</p>
+
+      <h4>6. Challenges and Limitations of AI in Construction</h4>
+      <p>Despite its potential, implementing AI across the construction industry is not without challenges.</p>
+      <p><strong>Data quality:</strong> AI systems depend on reliable information. Inaccurate or incomplete project data can produce misleading results.</p>
+      <p><strong>Implementation costs:</strong> Advanced software, hardware, training and integration may create financial barriers, particularly for smaller contractors.</p>
+      <p><strong>Data privacy and cybersecurity:</strong> Construction companies must protect sensitive project information, drawings, financial records and client data.</p>
+      <p><strong>Technical knowledge:</strong> Employees need appropriate training to understand and use AI-powered systems effectively.</p>
+      <p><strong>Human accountability:</strong> Engineering decisions must remain subject to appropriate professional review, verification and responsibility.</p>
+      <p>Understanding these limitations is essential before introducing AI into real-world construction operations.</p>
+
+      <h4>7. What Does the Future Hold for AI-Powered Engineering?</h4>
+      <p>The construction industry is entering a period of technological transformation.</p>
+      <p>As AI, Building Information Modelling (BIM), robotics, drones, digital twins and advanced data analytics continue to develop, construction professionals will have access to increasingly sophisticated tools.</p>
+      <p>Future construction projects may involve more automated inspections, intelligent scheduling systems, predictive maintenance and data-driven quality management.</p>
+      <p>However, successful transformation will depend not only on adopting new technologies but also on developing the skills, processes and organizational culture needed to use them effectively.</p>
+      <p>The companies that combine engineering expertise with technological innovation will be better positioned to adapt to the changing industry.</p>
+
+      <h4>8. Conclusion</h4>
+      <p>Artificial intelligence is not simply another technological trend. It represents an opportunity to rethink how construction projects are designed, managed, inspected and maintained.</p>
+      <p>From improving project scheduling to supporting quality inspections and strengthening safety management, AI has the potential to address several long-standing challenges within the construction industry.</p>
+      <p>However, technology should never replace engineering judgment, professional accountability or practical site experience.</p>
+      <p>The real opportunity lies in combining human expertise with intelligent systems to build projects that are safer, more efficient, more sustainable and better managed.</p>
+      <p class="pullquote">The future of construction engineering will not necessarily be built by AI alone. It will be built by engineers who know how to use AI.</p>
+      <p><strong>Final Thought:</strong> The question is no longer whether technology will influence construction engineering. The real question is how prepared today's engineering professionals are to embrace that transformation.</p>
+    `
+  }
+];
+
+const blogListEl = document.getElementById("blog-list");
+const blogModal = document.getElementById("blog-modal");
+const blogCloseBtn = document.getElementById("blog-close");
+let blogLastFocus = null;
+
+function postReadMinutes(post) {
+  const words = post.content.replace(/<[^>]*>/g, " ").trim().split(/\s+/).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+function postMonthYear(post) {
+  return new Date(post.date + "T00:00:00").toLocaleDateString("en-CA", { month: "long", year: "numeric" });
+}
+
+function renderBlog() {
+  if (!blogListEl) return;
+  const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date));
+
+  if (posts.length === 0) {
+    blogListEl.innerHTML = '<p class="blog-empty">The first article is coming soon.</p>';
+    return;
+  }
+
+  blogListEl.innerHTML = posts
+    .map(
+      (post) => `
+      <article class="blog-card ${post.banner ? "has-banner" : ""}" tabindex="0" data-post-id="${post.id}" aria-label="Read article: ${post.title}">
+        ${post.banner ? `<div class="blog-thumb"><img src="${post.banner}" alt="${post.bannerAlt || ""}" loading="lazy" /></div>` : ""}
+        <div class="blog-body">
+          <p class="blog-meta mono">
+            <span class="blog-date">${postMonthYear(post)}</span>
+            <span class="blog-read">${postReadMinutes(post)} min read</span>
+          </p>
+          <h3>${post.title}</h3>
+          <p class="blog-excerpt">${post.excerpt}</p>
+          <ul class="blog-tags">${post.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
+          <span class="blog-more">Read article &rarr;</span>
+        </div>
+      </article>`
+    )
+    .join("");
+}
+
+function openPost(id) {
+  const post = BLOG_POSTS.find((p) => p.id === id);
+  if (!post) return;
+  blogLastFocus = document.activeElement;
+
+  const bannerEl = document.getElementById("blog-modal-banner");
+  if (post.banner) {
+    bannerEl.src = post.banner;
+    bannerEl.alt = post.bannerAlt || "";
+    bannerEl.hidden = false;
+  } else {
+    bannerEl.hidden = true;
+    bannerEl.removeAttribute("src");
+  }
+
+  document.getElementById("blog-modal-cat").textContent = post.category;
+  document.getElementById("blog-modal-title").textContent = post.title;
+  document.getElementById("blog-modal-meta").textContent =
+    "By Mahesh Shamal • " + postMonthYear(post) + " • " + postReadMinutes(post) + " min read";
+  document.getElementById("blog-modal-body").innerHTML = post.content;
+
+  blogModal.hidden = false;
+  blogModal.querySelector(".modal-panel").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  blogCloseBtn.focus();
+}
+
+function closePost() {
+  blogModal.hidden = true;
+  document.body.style.overflow = "";
+  if (blogLastFocus && typeof blogLastFocus.focus === "function") blogLastFocus.focus();
+}
+
+if (blogListEl && blogModal) {
+  renderBlog();
+
+  blogListEl.addEventListener("click", (e) => {
+    const card = e.target.closest(".blog-card");
+    if (card) openPost(card.dataset.postId);
+  });
+  blogListEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      const card = e.target.closest(".blog-card");
+      if (card) {
+        e.preventDefault();
+        openPost(card.dataset.postId);
+      }
+    }
+  });
+
+  blogCloseBtn.addEventListener("click", closePost);
+  blogModal.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close-blog]")) closePost();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !blogModal.hidden) closePost();
+  });
+}
