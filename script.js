@@ -2,21 +2,20 @@
 // SITE SETTINGS: edit these values
 // ============================================================
 const CONFIG = {
-  EMAIL: "mahesh.shamal56@gmail.com",
-  LINKEDIN_URL: "https://www.linkedin.com/in/mahesh-shamal/",
-  YOUTUBE_CHANNEL_URL: "https://youtube.com/@maheshsamal1913",
+  EMAIL: "mahesh.shamal56@gmail.com",            // <-- put your real email here
+  LINKEDIN_URL: "https://www.linkedin.com/in/mahesh-shamal/",  // <-- your LinkedIn profile
+  YOUTUBE_CHANNEL_URL: "https://youtube.com/@maheshsamal1913", // <-- your channel link
 
   // Optional: paste a Formspree form URL (https://formspree.io) so messages arrive
   // in your inbox without opening the visitor's email app. Leave "" to use mailto.
   FORM_ENDPOINT: "",
 
-    YOUTUBE_INTRO: "Video lessons for students preparing for the Lok Sewa civil engineering exam in Nepal.",
+  YOUTUBE_INTRO: "Video lessons for students preparing for the Lok Sewa civil engineering exam in Nepal.",
 
-  // Add each lesson: paste the ID from the video link (youtube.com/watch?v=THIS_PART)
+  // Add videos by pasting the ID from the video link (youtube.com/watch?v=THIS_PART)
   VIDEOS: [
     // { id: "VIDEO_ID_1", title: "Lok Sewa Civil: Surveying Practice Questions" },
     // { id: "VIDEO_ID_2", title: "Lok Sewa Civil: Structural Analysis Lesson" },
-    // { id: "VIDEO_ID_3", title: "Lok Sewa Civil: Past Paper Discussion" },
   ]
 };
 
@@ -397,9 +396,8 @@ document.addEventListener("keydown", (event) => {
 
 renderCards("all");
 
-
 // ============================================================
-// NEW: Mobile menu + active link highlight
+// Mobile menu + active link highlight
 // ============================================================
 const navToggle = document.getElementById("navToggle");
 const primaryNav = document.getElementById("primaryNav");
@@ -442,7 +440,7 @@ if ("IntersectionObserver" in window) {
 }
 
 // ============================================================
-// NEW: Links from settings
+// Links from settings
 // ============================================================
 const emailLink = document.getElementById("emailLink");
 if (emailLink) emailLink.href = "mailto:" + CONFIG.EMAIL + "?subject=" + encodeURIComponent("Hello Mahesh");
@@ -470,7 +468,7 @@ if (copyBtn) {
 }
 
 // ============================================================
-// NEW: YouTube videos (thumbnail first, player loads on click)
+// YouTube videos (thumbnail first, player loads on click)
 // ============================================================
 const videoGrid = document.getElementById("video-grid");
 const ytIntro = document.getElementById("ytIntro");
@@ -483,8 +481,9 @@ function escapeHtml(str) {
 if (videoGrid) {
   if (CONFIG.VIDEOS.length === 0) {
     videoGrid.innerHTML =
-      '<p class="yt-empty">Watch all lessons on my YouTube channel: <a href="' +      escapeHtml(CONFIG.YOUTUBE_CHANNEL_URL) +
-      '" target="_blank" rel="noopener noreferrer">visit the channel on YouTube</a>.</p>';
+      '<p class="yt-empty">Watch all lessons on my YouTube channel: <a href="' +
+      escapeHtml(CONFIG.YOUTUBE_CHANNEL_URL) +
+      '" target="_blank" rel="noopener noreferrer">open the channel</a>.</p>';
   } else {
     videoGrid.innerHTML = CONFIG.VIDEOS.map(
       (v) => `
@@ -511,7 +510,7 @@ if (videoGrid) {
 }
 
 // ============================================================
-// NEW: Contact form
+// Contact form
 // ============================================================
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");

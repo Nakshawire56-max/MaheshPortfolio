@@ -705,7 +705,7 @@ body {
   }
 }
 
-/* ============ NEW: menu, YouTube, contact form ============ */
+/* ============ Additions: menu, timeline, skills, videos, contact ============ */
 section[id] { scroll-margin-top: 76px; }
 
 :focus-visible {
@@ -831,11 +831,7 @@ section[id] { scroll-margin-top: 76px; }
   width: 100%;
 }
 .field textarea { resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus {
-  border-color: var(--accent);
-  outline: none;
-  box-shadow: 0 0 0 3px var(--accent-tint);
-}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-tint); }
 .contact-form .btn-solid { align-self: flex-start; }
 .form-status { font-size: 0.88rem; min-height: 1.2em; color: var(--ink-soft); margin-top: 8px; }
 .contact-form .form-status { margin-top: 0; }
