@@ -805,141 +805,391 @@ if (blogListEl && blogModal) {
 
 
 // ============================================================
-// NEW: NAKSHAWIRE PROJECT SETTINGS
-// projectLink : paste your project link here when you have one
-//               (website, GitHub, Google Drive demo, etc.). Leave "" to hide
-//               the "Visit Project" button.
-// screenshots : the pictures shown on the right of the NakshaWire section.
-//   src     : image path in the assets folder
-//   alt     : short description for screen readers
-//   label   : small tag on the picture, e.g. "Concept design" or "Current build"
-//   caption : one line shown under the picture
-//   Click a picture on the site to enlarge it.
+// NEW: PRODUCTS
+// Every product you build is one block inside PRODUCTS.
+// To add a new product later: copy the whole NakshaWire block, paste it
+// after it (with a comma between), and change the text. The section
+// automatically shows tabs when there is more than one product.
+//
+// link        : your project link (website, GitHub, demo...). "" hides the
+//               "Visit Project" button.
+// screenshots : pictures from the assets folder. label = small tag on the
+//               picture (e.g. "Concept design" / "Current build").
+// modules     : each has status "In development", "Planned" or "Built".
 // ============================================================
-const NAKSHAWIRE = {
-  projectLink: "",
-  screenshots: [
-    {
-      src: "assets/nakshawire-dashboard-concept.jpg",
-      alt: "NakshaWire concept dashboard showing project summary cards, a project overview chart, a deficiency summary and recent projects",
-      label: "Concept design",
-      caption: "Conceptual dashboard design. Figures, names and projects shown are sample data for illustration, not real usage."
-    },
-    // Add your original dashboard here when ready, for example:
-    // {
-    //   src: "assets/nakshawire-current-dashboard.png",
-    //   alt: "NakshaWire dashboard in the current build",
-    //   label: "Current build",
-    //   caption: "Screenshot from the app currently in development."
-    // },
-  ]
+const ICONS = {
+  draw: '<path d="M4 5h6l2 2h8v12H4z"/><path d="M8 13h8M8 16h5"/>',
+  def: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.2v.1"/>',
+  qa: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/>',
+  task: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14 9.5h3M14 15.5h3"/>',
+  rep: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/>',
+  prog: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
 };
+
+const PRODUCTS = [
+  {
+    id: "nakshawire",
+    tabName: "NakshaWire",
+    name: ["Naksha", "Wire"],
+    status: "In Development – Building the Future of Construction Management",
+    tagline: "Simplifying Construction Management Through Digital Innovation.",
+    rotatorLead: "One workspace for",
+    rotatorWords: ["Drawings", "Deficiencies", "Inspections", "Tasks", "Daily site reports", "Project progress"],
+    intro:
+      "NakshaWire is a construction project and field management platform that I am building for the people who run projects every day: engineers, site teams and coordinators. It brings drawings, deficiencies, inspections, tasks and daily reports into one place, so coordination is simpler and site information is easy to find.",
+    tags: ["Construction Technology", "SaaS", "Project Management"],
+    link: "",
+    screenshots: [
+      {
+        src: "assets/nakshawire-dashboard-concept.png",
+        alt: "NakshaWire concept dashboard showing project summary cards, a project overview chart, a deficiency summary and recent projects",
+        label: "Concept design",
+        caption: "Conceptual dashboard design. Figures, names and projects shown are sample data for illustration, not real usage."
+      }
+      // Add your real dashboard here when ready:
+      // { src: "assets/nakshawire-current-dashboard.png", alt: "NakshaWire dashboard in the current build", label: "Current build", caption: "Screenshot from the app currently in development." },
+    ],
+    storyTitle: "Built from my own experience in the field",
+    story: [
+      "I am building NakshaWire from what I have encountered every day in my profession. Working in the construction industry, I have learned that coordination is one of the most important parts of delivering a successful project.",
+      "Between surveying, site work, quality control, inspections and project documentation, a project depends on the right information reaching the right person at the right time: the current drawing, the open issue, the inspection record, the daily update.",
+      "NakshaWire is my way of bringing all of that into one practical workspace. It starts with the Nepalese construction industry, and I hope it can grow well beyond it."
+    ],
+    aimTitle: "What it aims to do",
+    aimText: "The goal is to make project information accessible in one centralized platform, so teams spend less time chasing updates and more time building.",
+    aims: [
+      "Reduce manual coordination between teams.",
+      "Improve communication between site teams.",
+      "Keep drawings, issues and records in one place."
+    ],
+    modulesTitle: "What NakshaWire is being built to do",
+    modules: [
+      { icon: "draw", title: "Drawing Management", status: "In development", summary: "Keep every construction drawing in one place, organized and ready to open when it is needed.",
+        points: ["Centralized construction drawing storage", "Drawing organization through folders", "PDF drawing viewing", "Easy access to project plans and technical documents"] },
+      { icon: "def", title: "Deficiency Management", status: "In development", summary: "Record problems found on site and follow each one until it is completed and verified.",
+        points: ["Create and track construction deficiencies", "Assign issues to responsible team members", "Monitor deficiency status", "Track completion and verification", "Organize by priority and category"] },
+      { icon: "qa", title: "Quality Assurance & Quality Control", status: "In development", summary: "Move quality inspections from paper to a digital record with photos.",
+        points: ["Digital quality inspections", "Inspection documentation", "Photo-based records", "Track inspection and verification progress"] },
+      { icon: "task", title: "Task Management", status: "In development", summary: "Give every team member clear work and keep everyone coordinated on status.",
+        points: ["Assign tasks to team members", "Track task status and progress", "Customizable task categories and labels", "Better coordination between construction teams"] },
+      { icon: "rep", title: "Daily Site Reports", status: "In development", summary: "Keep a clear, dated record of what happened on site each day.",
+        points: ["Document daily construction activities", "Record site observations", "Upload site photographs", "Maintain project activity records"] },
+      { icon: "prog", title: "Project Progress Tracking", status: "In development", summary: "See where the project stands, including what is still outstanding.",
+        points: ["Monitor project progress", "Centralized project dashboards", "Track outstanding tasks and deficiencies"] }
+    ],
+    role: {
+      title: "Founder & Product Developer",
+      points: [
+        "Identifying real-world problems in construction project management.",
+        "Conducting product research and defining software requirements.",
+        "Designing user workflows and application interfaces.",
+        "Developing the application.",
+        "Planning future features and product expansion."
+      ],
+      note: "NakshaWire combines practical construction industry experience with software development and entrepreneurial thinking."
+    },
+    stack: ["Flutter", "Dart", "Material 3", "Syncfusion Flutter PDF Viewer"],
+    stackNote: "PDF drawing viewing is planned through the Syncfusion Flutter PDF Viewer. This list shows the direction of development only. No other integrations are claimed.",
+    roadmap: [
+      { phase: "Phase 1", title: "Core workspace", text: "Drawing management with folders and PDF viewing, deficiency tracking and assignment, and task management." },
+      { phase: "Phase 2", title: "Quality & site records", text: "QA/QC inspections with photo-based records, and daily site reports with site observations and photographs." },
+      { phase: "Phase 3", title: "Visibility & growth", text: "Project dashboards and progress tracking, refinement for Nepalese construction workflows, and exploring international expansion." }
+    ]
+  }
+];
 
 document.documentElement.classList.add("js");
 
-(function initNakshaWire() {
-  const exploreBtn = document.getElementById("nwExplore");
-  const linkBtn = document.getElementById("nwProjectLink");
+(function initProducts() {
+  const root = document.getElementById("products-root");
+  const tabsEl = document.getElementById("products-tabs");
+  if (!root || !tabsEl || PRODUCTS.length === 0) return;
 
-  if (NAKSHAWIRE.projectLink) {
-    if (exploreBtn) {
-      exploreBtn.href = NAKSHAWIRE.projectLink;
-      exploreBtn.target = "_blank";
-      exploreBtn.rel = "noopener noreferrer";
-    }
-    if (linkBtn) {
-      linkBtn.href = NAKSHAWIRE.projectLink;
-      linkBtn.hidden = false;
-    }
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const svg = (k, size) => '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || "") + "</svg>";
+  const badgeClass = (s) => (String(s).toLowerCase() === "built" ? "nw-badge built" : "nw-badge");
+
+  const logo =
+    '<svg class="nw-logo" viewBox="0 0 48 48" width="52" height="52" aria-hidden="true">' +
+    '<rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="none" stroke="currentColor" stroke-width="2.5"/>' +
+    '<path d="M12 36V12l24 24V12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="36" cy="12" r="3" fill="currentColor"/><circle cx="36" cy="36" r="3" fill="currentColor"/></svg>';
+
+  const illustration =
+    '<div class="nw-window" role="img" aria-label="Concept illustration of an app interface">' +
+    '<div class="nw-window-bar"><i></i><i></i><i></i><span>App preview</span></div>' +
+    '<div class="nw-window-body"><ul class="nw-side" aria-hidden="true"><li class="on">Drawings</li><li>Deficiencies</li><li>QA/QC</li><li>Tasks</li><li>Reports</li></ul>' +
+    '<div class="nw-main" aria-hidden="true"><div class="nw-plan"><span class="nw-pin p1"></span><span class="nw-pin p2"></span><span class="nw-pin p3"></span></div>' +
+    '<div class="nw-row"><b></b><em class="s1"></em></div><div class="nw-row"><b></b><em class="s2"></em></div><div class="nw-row"><b></b><em class="s3"></em></div></div></div></div>' +
+    '<p class="nw-caption">Interface concept illustration. Screenshots will be added as development progresses.</p>';
+
+  function productHTML(p, index) {
+    const pid = "nwp-" + p.id;
+    const shots = p.screenshots || [];
+    const visual = shots.length
+      ? '<div class="nw-shot"><button type="button" class="nw-shot-open" aria-label="Enlarge screenshot"><img class="nw-shots-main" alt="" /></button><span class="nw-shot-label"></span></div>' +
+        (shots.length > 1
+          ? '<div class="nw-shots-thumbs">' + shots.map((s, i) => '<button type="button" data-shot="' + i + '" class="' + (i === 0 ? "on" : "") + '" aria-label="Show: ' + esc(s.label || "screenshot " + (i + 1)) + '"><img src="' + esc(s.src) + '" alt="" loading="lazy" /></button>').join("") + "</div>"
+          : "") + '<p class="nw-caption"></p>'
+      : illustration;
+
+    const steps = p.modules.map((m, i) =>
+      '<button type="button" role="tab" class="nwx-step" id="' + pid + '-tab-' + i + '" aria-controls="' + pid + '-detail" aria-selected="false" tabindex="-1" data-step="' + i + '">' +
+      '<span class="nwx-dot">' + svg(m.icon, 22) + '</span><span class="nwx-name">' + esc(m.title) + "</span></button>"
+    ).join("");
+
+    const exploreHref = p.link ? esc(p.link) : "#" + pid + "-explore";
+    const exploreAttrs = p.link ? ' target="_blank" rel="noopener noreferrer"' : "";
+
+    return (
+      '<div class="nwp" id="' + pid + '" data-product="' + esc(p.id) + '"' + (index > 0 ? " hidden" : "") + ">" +
+        '<div class="nw-hero">' +
+          '<div class="nw-hero-text">' +
+            '<p class="nw-status"><span class="nw-pulse" aria-hidden="true"></span>' + esc(p.status) + "</p>" +
+            '<h3 class="nw-wordmark">' + logo + "<span>" + esc(p.name[0]) + "<strong>" + esc(p.name[1]) + "</strong></span></h3>" +
+            '<p class="nw-tagline">' + esc(p.tagline) + "</p>" +
+            '<p class="nw-rotor">' + esc(p.rotatorLead) + ' <span class="nw-rotator" data-words="' + esc((p.rotatorWords || []).join("|")) + '">' + esc((p.rotatorWords || [""])[0]) + "</span></p>" +
+            '<p class="nw-intro">' + esc(p.intro) + "</p>" +
+            '<ul class="nw-tags" aria-label="Project categories">' + p.tags.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>" +
+            '<div class="nw-actions">' +
+              '<a class="nw-btn nw-btn-primary" href="' + exploreHref + '"' + exploreAttrs + ">Explore Project</a>" +
+              '<a class="nw-btn nw-btn-ghost" href="#contact">Contact Me</a>' +
+            "</div>" +
+          "</div>" +
+          '<div class="nw-visual nw-reveal">' + visual + "</div>" +
+        "</div>" +
+
+        '<div class="nw-stats">' +
+          '<div class="nw-stat nw-reveal"><span class="nw-num" data-to="' + p.modules.length + '">0</span><span class="nw-stat-label">Planned modules</span></div>' +
+          '<div class="nw-stat nw-reveal" style="--d:.07s"><span class="nw-num" data-to="' + p.roadmap.length + '">0</span><span class="nw-stat-label">Roadmap phases</span></div>' +
+          '<div class="nw-stat nw-reveal" style="--d:.14s"><span class="nw-num" data-to="' + PRODUCTS.length + '">0</span><span class="nw-stat-label">' + (PRODUCTS.length === 1 ? "Product in development" : "Products") + "</span></div>" +
+        "</div>" +
+
+        '<div class="nw-ps">' +
+          '<article class="nw-panel nw-reveal"><p class="nw-eyebrow">My story</p><h4>' + esc(p.storyTitle) + "</h4>" + p.story.map((t) => "<p>" + esc(t) + "</p>").join("") + "</article>" +
+          '<article class="nw-panel nw-reveal" style="--d:.08s"><p class="nw-eyebrow">The aim</p><h4>' + esc(p.aimTitle) + "</h4><p>" + esc(p.aimText) + '</p><ul class="nw-list">' + p.aims.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul></article>" +
+        "</div>" +
+
+        '<div class="nw-block" id="' + pid + '-explore">' +
+          '<div class="nw-block-head"><p class="nw-eyebrow">Explore the modules</p><h4>' + esc(p.modulesTitle) + '</h4><p class="nw-note">Select a module to see what it is planned to do. Each one is marked with its current status.</p></div>' +
+          '<div class="nwx nw-reveal">' +
+            '<div class="nwx-track" role="tablist" aria-label="' + esc(p.tabName) + ' modules"><div class="nwx-line" aria-hidden="true"><span class="nwx-fill"></span></div>' + steps + "</div>" +
+            '<div class="nwx-detail" id="' + pid + '-detail" role="tabpanel"></div>' +
+            '<div class="nwx-nav"><button type="button" data-dir="-1">&larr; Previous</button><button type="button" data-dir="1">Next &rarr;</button></div>' +
+          "</div>" +
+        "</div>" +
+
+        '<div class="nw-block nw-two">' +
+          '<article class="nw-panel nw-reveal"><p class="nw-eyebrow">My role</p><h4>' + esc(p.role.title) + '</h4><ul class="nw-list">' + p.role.points.map((t) => "<li>" + esc(t) + "</li>").join("") + '</ul><p class="nw-note">' + esc(p.role.note) + "</p></article>" +
+          '<article class="nw-panel nw-reveal" style="--d:.08s"><p class="nw-eyebrow">Technology</p><h4>Current development direction</h4><ul class="nw-stack">' + p.stack.map((t) => "<li>" + esc(t) + "</li>").join("") + '</ul><p class="nw-note">' + esc(p.stackNote) + "</p></article>" +
+        "</div>" +
+
+        '<div class="nw-block"><div class="nw-block-head"><p class="nw-eyebrow">Roadmap</p><h4>Where the product is heading</h4><p class="nw-note">A planned direction. Priorities may change as development continues.</p></div>' +
+          '<ol class="nw-roadmap nw-reveal">' + p.roadmap.map((r) => '<li><span class="nw-phase">' + esc(r.phase) + "</span><h5>" + esc(r.title) + "</h5><p>" + esc(r.text) + "</p></li>").join("") + "</ol>" +
+        "</div>" +
+
+        '<div class="nw-cta nw-reveal"><div><h4>Interested in ' + esc(p.tabName) + '?</h4><p>An independent project under active development. I would be glad to talk about it.</p></div>' +
+          '<div class="nw-actions"><a class="nw-btn nw-btn-primary" href="#contact">Contact Me</a>' +
+          (p.link ? '<a class="nw-btn nw-btn-ghost" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">Visit Project</a>' : "") + "</div></div>" +
+      "</div>"
+    );
   }
 
-  // Show real screenshots (with a label and caption) instead of the drawn illustration
-  const visual = document.getElementById("nw-visual");
-  const shots = NAKSHAWIRE.screenshots;
-  if (visual && shots.length > 0) {
-    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const thumbs = shots.length > 1
-      ? '<div class="nw-shots-thumbs">' +
-        shots.map((s, i) =>
-          '<button type="button" class="' + (i === 0 ? "on" : "") + '" data-i="' + i + '" aria-label="Show: ' + esc(s.label || "screenshot " + (i + 1)) + '">' +
-          '<img src="' + esc(s.src) + '" alt="" loading="lazy" /></button>'
-        ).join("") + "</div>"
-      : "";
+  root.innerHTML =
+    PRODUCTS.map(productHTML).join("") +
+    (PRODUCTS.length === 1 ? '<p class="nwp-more">More products will be added here as I develop them.</p>' : "");
 
-    visual.classList.add("has-shots");
-    visual.innerHTML =
-      '<div class="nw-shot">' +
-        '<button type="button" class="nw-shot-open" aria-label="Enlarge screenshot">' +
-          '<img class="nw-shots-main" alt="" />' +
-        "</button>" +
-        '<span class="nw-shot-label"></span>' +
-      "</div>" + thumbs + '<p class="nw-caption"></p>';
-
-    const mainImg = visual.querySelector(".nw-shots-main");
-    const labelEl = visual.querySelector(".nw-shot-label");
-    const capEl = visual.querySelector(".nw-caption");
-    let current = 0;
-
-    const show = (i) => {
-      current = i;
-      const s = shots[i];
-      mainImg.src = s.src;
-      mainImg.alt = s.alt || "NakshaWire screenshot";
-      labelEl.textContent = s.label || "";
-      labelEl.hidden = !s.label;
-      capEl.textContent = s.caption || "";
-      visual.querySelectorAll("button[data-i]").forEach((x) => x.classList.toggle("on", Number(x.dataset.i) === i));
-    };
-    show(0);
-
-    // Simple click-to-enlarge viewer
-    const box = document.createElement("div");
-    box.className = "nw-lightbox";
-    box.hidden = true;
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-modal", "true");
-    box.setAttribute("aria-label", "Enlarged screenshot");
-    box.innerHTML = '<button type="button" class="nw-lightbox-close" aria-label="Close">&times;</button><img alt="" />';
-    document.body.appendChild(box);
-    const boxImg = box.querySelector("img");
-    let opener = null;
-
-    const openBox = () => {
-      opener = document.activeElement;
-      boxImg.src = shots[current].src;
-      boxImg.alt = shots[current].alt || "";
-      box.hidden = false;
-      document.body.style.overflow = "hidden";
-      box.querySelector("button").focus();
-    };
-    const closeBox = () => {
-      box.hidden = true;
-      document.body.style.overflow = "";
-      if (opener && opener.focus) opener.focus();
-    };
-
-    visual.addEventListener("click", (e) => {
-      const t = e.target.closest("button[data-i]");
-      if (t) { show(Number(t.dataset.i)); return; }
-      if (e.target.closest(".nw-shot-open")) openBox();
+  // Product tabs (shown only when there is more than one product)
+  if (PRODUCTS.length > 1) {
+    tabsEl.hidden = false;
+    tabsEl.innerHTML = PRODUCTS.map((p, i) => '<button type="button" role="tab" class="nw-tab" data-tab="' + i + '" aria-selected="' + (i === 0) + '">' + esc(p.tabName) + "</button>").join("");
+    tabsEl.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tab]");
+      if (!b) return;
+      tabsEl.querySelectorAll(".nw-tab").forEach((t) => t.setAttribute("aria-selected", String(t === b)));
+      root.querySelectorAll(".nwp").forEach((el, i) => { el.hidden = i !== Number(b.dataset.tab); });
+      root.querySelectorAll(".nwp:not([hidden]) .nw-reveal").forEach((el) => el.classList.add("is-visible"));
     });
-    box.addEventListener("click", closeBox);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) closeBox(); });
   }
 
-  // Gentle scroll-in animation
-  const items = document.querySelectorAll(".nw-reveal");
+  // ---------- Per-product behaviour ----------
+  const lightbox = document.createElement("div");
+  lightbox.className = "nw-lightbox";
+  lightbox.hidden = true;
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "Enlarged screenshot");
+  lightbox.innerHTML = '<button type="button" class="nw-lightbox-close" aria-label="Close">&times;</button><img alt="" />';
+  document.body.appendChild(lightbox);
+  let lbOpener = null;
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+    if (lbOpener && lbOpener.focus) lbOpener.focus();
+  };
+  lightbox.addEventListener("click", closeLightbox);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
+
+  PRODUCTS.forEach((p) => {
+    const panel = document.getElementById("nwp-" + p.id);
+    if (!panel) return;
+
+    // Module explorer
+    const steps = [...panel.querySelectorAll(".nwx-step")];
+    const detail = panel.querySelector(".nwx-detail");
+    const fill = panel.querySelector(".nwx-fill");
+    const prev = panel.querySelector('[data-dir="-1"]');
+    const next = panel.querySelector('[data-dir="1"]');
+    let cur = 0;
+
+    function selectStep(i, focus) {
+      cur = Math.max(0, Math.min(p.modules.length - 1, i));
+      const m = p.modules[cur];
+      steps.forEach((s, k) => {
+        s.classList.toggle("on", k === cur);
+        s.classList.toggle("done", k < cur);
+        s.setAttribute("aria-selected", String(k === cur));
+        s.tabIndex = k === cur ? 0 : -1;
+      });
+      fill.style.setProperty("--p", (p.modules.length > 1 ? (cur / (p.modules.length - 1)) * 100 : 100) + "%");
+      detail.setAttribute("aria-labelledby", steps[cur].id);
+      detail.innerHTML =
+        "<div>" +
+          '<span class="nwx-count">Module ' + (cur + 1) + " of " + p.modules.length + "</span>" +
+          "<h5>" + esc(m.title) + "</h5><p>" + esc(m.summary) + "</p>" +
+          '<span class="' + badgeClass(m.status) + '">' + esc(m.status) + "</span>" +
+        "</div>" +
+        '<ul class="nw-list">' + m.points.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>";
+      detail.classList.remove("swap");
+      void detail.offsetWidth;
+      if (!reduceMotion) detail.classList.add("swap");
+      prev.disabled = cur === 0;
+      next.disabled = cur === p.modules.length - 1;
+      if (focus) steps[cur].focus();
+    }
+
+    steps.forEach((s) => s.addEventListener("click", () => selectStep(Number(s.dataset.step))));
+    panel.querySelector(".nwx-track").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); selectStep(cur + 1, true); }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); selectStep(cur - 1, true); }
+      if (e.key === "Home") { e.preventDefault(); selectStep(0, true); }
+      if (e.key === "End") { e.preventDefault(); selectStep(p.modules.length - 1, true); }
+    });
+    prev.addEventListener("click", () => selectStep(cur - 1));
+    next.addEventListener("click", () => selectStep(cur + 1));
+    selectStep(0);
+
+    // Rotating words
+    const rot = panel.querySelector(".nw-rotator");
+    if (rot) {
+      const words = (rot.dataset.words || "").split("|").filter(Boolean);
+      if (words.length > 1) {
+        if (reduceMotion) {
+          rot.textContent = words.join(", ");
+        } else {
+          let w = 0;
+          setInterval(() => {
+            if (document.hidden || panel.hidden) return;
+            rot.classList.add("out");
+            setTimeout(() => {
+              w = (w + 1) % words.length;
+              rot.textContent = words[w];
+              rot.classList.remove("out");
+            }, 300);
+          }, 2400);
+        }
+      }
+    }
+
+    // Screenshots + enlarge + subtle tilt
+    const shots = p.screenshots || [];
+    const shotWrap = panel.querySelector(".nw-shot");
+    if (shotWrap && shots.length) {
+      const mainImg = shotWrap.querySelector(".nw-shots-main");
+      const labelEl = shotWrap.querySelector(".nw-shot-label");
+      const capEl = panel.querySelector(".nw-visual .nw-caption");
+      const showShot = (i) => {
+        const s = shots[i];
+        mainImg.src = s.src;
+        mainImg.alt = s.alt || "Screenshot";
+        labelEl.textContent = s.label || "";
+        labelEl.hidden = !s.label;
+        capEl.textContent = s.caption || "";
+        panel.querySelectorAll("[data-shot]").forEach((b) => b.classList.toggle("on", Number(b.dataset.shot) === i));
+      };
+      showShot(0);
+      panel.querySelector(".nw-visual").addEventListener("click", (e) => {
+        const t = e.target.closest("[data-shot]");
+        if (t) { showShot(Number(t.dataset.shot)); return; }
+        if (e.target.closest(".nw-shot-open")) {
+          lbOpener = document.activeElement;
+          const li = lightbox.querySelector("img");
+          li.src = mainImg.src;
+          li.alt = mainImg.alt;
+          lightbox.hidden = false;
+          document.body.style.overflow = "hidden";
+          lightbox.querySelector("button").focus();
+        }
+      });
+      if (!reduceMotion && finePointer) {
+        shotWrap.addEventListener("mousemove", (e) => {
+          const r = shotWrap.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          shotWrap.style.transform = "rotateY(" + (x * 7).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
+        });
+        shotWrap.addEventListener("mouseleave", () => { shotWrap.style.transform = ""; });
+      }
+    }
+  });
+
+  // ---------- Spotlight that follows the cursor ----------
+  const sec = document.getElementById("products");
+  if (sec && !reduceMotion && finePointer) {
+    let raf = 0;
+    sec.addEventListener("mousemove", (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = sec.getBoundingClientRect();
+        sec.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        sec.style.setProperty("--my", (e.clientY - r.top) + "px");
+        raf = 0;
+      });
+    });
+  }
+
+  // ---------- Count-up numbers ----------
+  function countUp(el) {
+    const to = Number(el.dataset.to);
+    if (reduceMotion) { el.textContent = to; return; }
+    const start = performance.now();
+    const dur = 900;
+    (function tick(now) {
+      const t = Math.min(1, (now - start) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  // ---------- Scroll reveal ----------
+  const items = root.querySelectorAll(".nw-reveal");
+  const nums = root.querySelectorAll(".nw-num");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.classList.add("is-visible");
-          io.unobserve(en.target);
-        }
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-visible");
+        const n = en.target.querySelector(".nw-num");
+        if (n) countUp(n);
+        io.unobserve(en.target);
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.15 });
     items.forEach((el) => io.observe(el));
   } else {
     items.forEach((el) => el.classList.add("is-visible"));
+    nums.forEach((n) => { n.textContent = n.dataset.to; });
   }
 })();
