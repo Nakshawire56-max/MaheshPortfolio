@@ -802,3 +802,144 @@ if (blogListEl && blogModal) {
     if (e.key === "Escape" && !blogModal.hidden) closePost();
   });
 }
+
+
+// ============================================================
+// NEW: NAKSHAWIRE PROJECT SETTINGS
+// projectLink : paste your project link here when you have one
+//               (website, GitHub, Google Drive demo, etc.). Leave "" to hide
+//               the "Visit Project" button.
+// screenshots : the pictures shown on the right of the NakshaWire section.
+//   src     : image path in the assets folder
+//   alt     : short description for screen readers
+//   label   : small tag on the picture, e.g. "Concept design" or "Current build"
+//   caption : one line shown under the picture
+//   Click a picture on the site to enlarge it.
+// ============================================================
+const NAKSHAWIRE = {
+  projectLink: "",
+  screenshots: [
+    {
+      src: "assets/nakshawire-dashboard-concept.jpg",
+      alt: "NakshaWire concept dashboard showing project summary cards, a project overview chart, a deficiency summary and recent projects",
+      label: "Concept design",
+      caption: "Conceptual dashboard design. Figures, names and projects shown are sample data for illustration, not real usage."
+    },
+    // Add your original dashboard here when ready, for example:
+    // {
+    //   src: "assets/nakshawire-current-dashboard.png",
+    //   alt: "NakshaWire dashboard in the current build",
+    //   label: "Current build",
+    //   caption: "Screenshot from the app currently in development."
+    // },
+  ]
+};
+
+document.documentElement.classList.add("js");
+
+(function initNakshaWire() {
+  const exploreBtn = document.getElementById("nwExplore");
+  const linkBtn = document.getElementById("nwProjectLink");
+
+  if (NAKSHAWIRE.projectLink) {
+    if (exploreBtn) {
+      exploreBtn.href = NAKSHAWIRE.projectLink;
+      exploreBtn.target = "_blank";
+      exploreBtn.rel = "noopener noreferrer";
+    }
+    if (linkBtn) {
+      linkBtn.href = NAKSHAWIRE.projectLink;
+      linkBtn.hidden = false;
+    }
+  }
+
+  // Show real screenshots (with a label and caption) instead of the drawn illustration
+  const visual = document.getElementById("nw-visual");
+  const shots = NAKSHAWIRE.screenshots;
+  if (visual && shots.length > 0) {
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const thumbs = shots.length > 1
+      ? '<div class="nw-shots-thumbs">' +
+        shots.map((s, i) =>
+          '<button type="button" class="' + (i === 0 ? "on" : "") + '" data-i="' + i + '" aria-label="Show: ' + esc(s.label || "screenshot " + (i + 1)) + '">' +
+          '<img src="' + esc(s.src) + '" alt="" loading="lazy" /></button>'
+        ).join("") + "</div>"
+      : "";
+
+    visual.classList.add("has-shots");
+    visual.innerHTML =
+      '<div class="nw-shot">' +
+        '<button type="button" class="nw-shot-open" aria-label="Enlarge screenshot">' +
+          '<img class="nw-shots-main" alt="" />' +
+        "</button>" +
+        '<span class="nw-shot-label"></span>' +
+      "</div>" + thumbs + '<p class="nw-caption"></p>';
+
+    const mainImg = visual.querySelector(".nw-shots-main");
+    const labelEl = visual.querySelector(".nw-shot-label");
+    const capEl = visual.querySelector(".nw-caption");
+    let current = 0;
+
+    const show = (i) => {
+      current = i;
+      const s = shots[i];
+      mainImg.src = s.src;
+      mainImg.alt = s.alt || "NakshaWire screenshot";
+      labelEl.textContent = s.label || "";
+      labelEl.hidden = !s.label;
+      capEl.textContent = s.caption || "";
+      visual.querySelectorAll("button[data-i]").forEach((x) => x.classList.toggle("on", Number(x.dataset.i) === i));
+    };
+    show(0);
+
+    // Simple click-to-enlarge viewer
+    const box = document.createElement("div");
+    box.className = "nw-lightbox";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Enlarged screenshot");
+    box.innerHTML = '<button type="button" class="nw-lightbox-close" aria-label="Close">&times;</button><img alt="" />';
+    document.body.appendChild(box);
+    const boxImg = box.querySelector("img");
+    let opener = null;
+
+    const openBox = () => {
+      opener = document.activeElement;
+      boxImg.src = shots[current].src;
+      boxImg.alt = shots[current].alt || "";
+      box.hidden = false;
+      document.body.style.overflow = "hidden";
+      box.querySelector("button").focus();
+    };
+    const closeBox = () => {
+      box.hidden = true;
+      document.body.style.overflow = "";
+      if (opener && opener.focus) opener.focus();
+    };
+
+    visual.addEventListener("click", (e) => {
+      const t = e.target.closest("button[data-i]");
+      if (t) { show(Number(t.dataset.i)); return; }
+      if (e.target.closest(".nw-shot-open")) openBox();
+    });
+    box.addEventListener("click", closeBox);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) closeBox(); });
+  }
+
+  // Gentle scroll-in animation
+  const items = document.querySelectorAll(".nw-reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-visible");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add("is-visible"));
+  }
+})();
